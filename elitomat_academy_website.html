@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elitomat Academy | Nurturing Excellence from Cradle to Career</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Academic & Campus Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#08172B',
+                            900: '#0F294A',
+                            800: '#163A69',
+                            700: '#1E4E8C',
+                            50: '#F0F5FA'
+                        },
+                        gold: {
+                            600: '#B45309',
+                            500: '#D97706',
+                            400: '#F59E0B',
+                            300: '#FCD34D',
+                            50: '#FFFBEB'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-400 selection:text-navy-950">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-navy-950 text-slate-200 text-xs sm:text-sm py-2.5 px-4 border-b border-navy-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-2 text-center sm:text-left">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-gold-500 text-navy-950">2026/2027 Session</span>
+                <span>Admissions Open for Pre-Nursery, Nursery, Primary, JSS 1 & SSS 1!</span>
+            </div>
+            <div class="flex items-center gap-4 text-slate-300">
+                <a href="tel:+2348035550192" class="hover:text-gold-400 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-phone text-gold-400"></i> +234 803 555 0192
+                </a>
+                <span class="hidden md:inline text-navy-700">|</span>
+                <span class="hidden md:inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-gold-400"></i> Barnawa GRA, Kaduna
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Responsive Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand / Crest -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl bg-navy-900 flex items-center justify-center shadow-md group-hover:bg-navy-800 transition relative overflow-hidden border-2 border-gold-400">
+                        <img src="images/logo.png" alt="Elitomat Academy logo" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold tracking-tight text-navy-900 leading-none">ELITOMAT ACADEMY</span>
+                        <span class="block text-[11px] font-semibold uppercase tracking-widest text-gold-600 mt-1">Kaduna • Cradle to Career</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+                    <a href="#home" class="hover:text-navy-900 transition">Home</a>
+                    <a href="#about" class="hover:text-navy-900 transition">About Us</a>
+                    <a href="#academics" class="hover:text-navy-900 transition">Academics</a>
+                    <a href="#admissions" class="hover:text-navy-900 transition">Admissions & Fees</a>
+                    <a href="#campus" class="hover:text-navy-900 transition">Campus Life</a>
+                    <a href="#calendar" class="hover:text-navy-900 transition">Events</a>
+                    <a href="#contact" class="hover:text-navy-900 transition">Contact</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="openPortalModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 bg-navy-50 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-2">
+                        <i class="fa-solid fa-user-graduate text-gold-600"></i> Portal Login
+                    </button>
+                    <button onclick="openAdmissionModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-navy-900 hover:bg-navy-800 shadow-md hover:shadow-lg transition flex items-center gap-2">
+                        <span>Apply Now</span>
+                        <i class="fa-solid fa-arrow-right text-gold-400 text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button onclick="openPortalModal()" class="p-2.5 rounded-xl text-navy-900 bg-navy-50 md:hidden" aria-label="Student Portal">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl text-navy-900 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900">Home</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900">About Us</a>
+            <a href="#academics" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900">Academics (Pre-Nursery – SSS)</a>
+            <a href="#admissions" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900">Admissions & Fee Estimator</a>
+            <a href="#campus" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900">Campus Facilities</a>
+            <a href="#calendar" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900">Calendar & Events</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-navy-50 hover:text-navy-900">Contact Kaduna Campus</a>
+            <div class="pt-3 grid grid-cols-2 gap-3">
+                <button onclick="toggleMobileMenu(); openPortalModal();" class="w-full py-3 rounded-xl text-sm font-semibold text-navy-900 bg-navy-50 border border-slate-200">
+                    Portal Login
+                </button>
+                <button onclick="toggleMobileMenu(); openAdmissionModal();" class="w-full py-3 rounded-xl text-sm font-bold text-white bg-navy-900">
+                    Apply Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SHOWCASE SECTION -->
+    <section id="home" class="relative bg-navy-900 text-white overflow-hidden">
+        <!-- Decorative Background Pattern & Overlay -->
+        <div class="absolute inset-0 opacity-20">
+            <img src="images/students-group-banner.jpg" 
+                 onerror="this.src='https://placehold.co/1920x1080/0F294A/FFFFFF?text=Elitomat+Academy'" 
+                 alt="Elitomat Academy Campus" class="w-full h-full object-cover" style="object-position:50% 60%">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/95 to-navy-900/75"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-gold-300 text-xs sm:text-sm font-semibold">
+                        <i class="fa-solid fa-award"></i>
+                        <span>Kaduna's Premier Citadel of Holistic Learning</span>
+                    </div>
+
+                    <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.05] text-white">
+                        Elitomat Academy, <span class="text-gold-400">Kaduna.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                        Welcome to <strong class="text-white">Elitomat Academy</strong> — a safe, vibrant, and future-ready learning community spanning <span class="text-gold-300 font-medium">Pre-Nursery, Nursery, Primary, Junior Secondary (JSS), and Senior Secondary (SSS)</span>. We blend rigorous Nigerian & British curricula with strong moral character and modern STEM innovation.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <button onclick="openAdmissionModal()" class="px-7 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-base shadow-lg shadow-gold-500/20 transition flex items-center justify-center gap-2.5">
+                            <span>Start Admission Application</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <a href="#academics" class="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-base transition flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-book-open text-gold-400"></i>
+                            <span>Explore Academic Programs</span>
+                        </a>
+                    </div>
+
+                    <!-- Key Highlights / Stats Strip -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-white/15">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-gold-400">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-300 mt-1">WAEC & NECO Distinction Pass</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-gold-400">15:1</div>
+                            <div class="text-xs sm:text-sm text-slate-300 mt-1">Student-Teacher Attention Ratio</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-gold-400">18+ Yrs</div>
+                            <div class="text-xs sm:text-sm text-slate-300 mt-1">Academic Heritage in Kaduna</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5">
+                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3]">
+                            <img src="images/classroom-biology.jpg" 
+                                 onerror="this.src='https://placehold.co/800x600/163A69/FCD34D?text=STEM+%26+Classroom+Excellence'" 
+                                 alt="Students learning in Kaduna" class="w-full h-full object-cover" style="object-position:35% 50%">
+                            <div class="absolute bottom-3 left-3 right-3 bg-navy-950/90 backdrop-blur-sm p-3.5 rounded-xl border border-white/10 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-gold-400 font-semibold uppercase tracking-wider">Barnawa & Sabo Campuses</p>
+                                    <p class="text-sm font-bold text-white">24/7 Secured & Serene Environment</p>
+                                </div>
+                                <span class="w-10 h-10 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Jump Links -->
+                        <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <a href="#fee-estimator" class="p-3.5 rounded-xl bg-navy-950/80 hover:bg-navy-950 border border-white/10 transition flex items-center gap-3">
+                                <i class="fa-solid fa-calculator text-gold-400 text-lg"></i>
+                                <div>
+                                    <div class="font-bold text-white">Fee Estimator</div>
+                                    <div class="text-slate-400 text-xs">Calculate Term Fees</div>
+                                </div>
+                            </a>
+                            <button onclick="openPortalModal()" class="p-3.5 rounded-xl bg-navy-950/80 hover:bg-navy-950 border border-white/10 transition flex items-center gap-3 text-left">
+                                <i class="fa-solid fa-laptop-file text-gold-400 text-lg"></i>
+                                <div>
+                                    <div class="font-bold text-white">E-Portal Demo</div>
+                                    <div class="text-slate-400 text-xs">Check Sample Result</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT & CORE VALUES SECTION -->
+    <section id="about" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Image & Faculty Leadership Badge -->
+                <div class="lg:col-span-5 relative">
+                    <div class="rounded-3xl overflow-hidden shadow-xl border border-slate-100 bg-navy-900">
+                        <img src="images/teacher-portrait.jpg" 
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=85';" 
+                             alt="Mrs. Deborah Smith - English & Literature Teacher • Academic Mentor" class="w-full h-[460px] object-cover object-top">
+                    </div>
+                    <!-- Floating Faculty Note Card -->
+                    <div class="mt-6 sm:mt-0 sm:absolute sm:-bottom-8 sm:-right-6 bg-navy-900 text-white p-6 rounded-2xl shadow-xl max-w-sm border-b-4 border-gold-500">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-full bg-gold-500 text-navy-950 font-bold flex items-center justify-center">
+                                <i class="fa-solid fa-quote-left"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm">Mrs. Deborah Smith</h4>
+                                <p class="text-xs text-gold-300">English & Literature Teacher • Academic Mentor</p>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-200 italic leading-relaxed">
+                            "Every child in Kaduna deserves an education that awakens curiosity, builds unshakeable integrity, and equips them to compete globally."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Content -->
+                <div class="lg:col-span-7 lg:pl-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-gold-600 font-bold text-xs uppercase tracking-widest">
+                        <span class="w-8 h-0.5 bg-gold-500"></span>
+                        <span>About Elitomat Academy</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 leading-tight">
+                        Building Strong Foundations & Future Leaders Since 2008.
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Founded in the heart of Kaduna Metropolis, <strong>Elitomat Academy</strong> has grown from a modest Montessori early-learning center into one of Northern Nigeria's most respected co-educational institutions. We provide a seamless educational continuum from <strong>Pre-Nursery (18 months) through Senior Secondary School (SS3)</strong>.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Our purpose-built campus combines serene, air-conditioned classrooms, modern science and robotics laboratories, and dedicated mentors who nurture both academic brilliance and moral uprightness.
+                    </p>
+
+                    <!-- Vision & Mission Cards -->
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <div class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <h3 class="font-bold text-navy-900 text-lg mb-1">Our Vision</h3>
+                            <p class="text-sm text-slate-600">To be the benchmark for holistic, value-driven, and globally competitive education in Kaduna State and Nigeria.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500 text-navy-950 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <h3 class="font-bold text-navy-900 text-lg mb-1">Our Mission</h3>
+                            <p class="text-sm text-slate-600">To inspire lifelong learning, critical thinking, and disciplined leadership in every child through innovative teaching.</p>
+                        </div>
+                    </div>
+
+                    <!-- Core Values Pill Grid -->
+                    <div class="pt-2">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Our Four Pillars (Core Values)</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="p-3 rounded-xl bg-navy-50 border border-navy-100 text-center">
+                                <i class="fa-solid fa-medal text-gold-600 text-lg mb-1"></i>
+                                <div class="font-bold text-navy-900 text-sm">Excellence</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-navy-50 border border-navy-100 text-center">
+                                <i class="fa-solid fa-scale-balanced text-gold-600 text-lg mb-1"></i>
+                                <div class="font-bold text-navy-900 text-sm">Integrity</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-navy-50 border border-navy-100 text-center">
+                                <i class="fa-solid fa-user-check text-gold-600 text-lg mb-1"></i>
+                                <div class="font-bold text-navy-900 text-sm">Discipline</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-navy-50 border border-navy-100 text-center">
+                                <i class="fa-solid fa-lightbulb text-gold-600 text-lg mb-1"></i>
+                                <div class="font-bold text-navy-900 text-sm">Innovation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERACTIVE ACADEMIC PATHWAYS (PRE-NURSERY TO SSS) -->
+    <section id="academics" class="py-16 sm:py-24 bg-slate-100 border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-700 font-bold text-xs uppercase tracking-wider mb-3">
+                    Academic Pathways (Cradle to Career)
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">
+                    Tailored Learning at Every Stage of Growth
+                </h2>
+                <p class="text-slate-600 mt-3">
+                    Select an educational division below to explore age brackets, curriculum structure, core subjects, and signature facilities at Elitomat Academy.
+                </p>
+            </div>
+
+            <!-- Interactive Division Selector Tabs -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8" role="tablist">
+                <button onclick="selectAcademicTab('early')" id="tab-early" class="academic-tab active-tab p-4 rounded-2xl text-left transition shadow-sm border-2 border-navy-900 bg-navy-900 text-white">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Ages 1.5 – 5</span>
+                        <i class="fa-solid fa-shapes text-gold-400"></i>
+                    </div>
+                    <div class="font-bold text-base sm:text-lg">Pre-Nursery & Nursery</div>
+                    <div class="text-xs text-slate-300 mt-0.5">Early Years Foundation</div>
+                </button>
+
+                <button onclick="selectAcademicTab('primary')" id="tab-primary" class="academic-tab p-4 rounded-2xl text-left transition shadow-sm border-2 border-transparent bg-white hover:border-navy-200 text-navy-900">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Ages 6 – 11</span>
+                        <i class="fa-solid fa-book-open-reader text-navy-700"></i>
+                    </div>
+                    <div class="font-bold text-base sm:text-lg">Primary School</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Basic 1 – 6 (Blended)</div>
+                </button>
+
+                <button onclick="selectAcademicTab('jss')" id="tab-jss" class="academic-tab p-4 rounded-2xl text-left transition shadow-sm border-2 border-transparent bg-white hover:border-navy-200 text-navy-900">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Ages 11 – 14</span>
+                        <i class="fa-solid fa-microchip text-navy-700"></i>
+                    </div>
+                    <div class="font-bold text-base sm:text-lg">Junior Secondary</div>
+                    <div class="text-xs text-slate-500 mt-0.5">JSS 1 – 3 (BECE Track)</div>
+                </button>
+
+                <button onclick="selectAcademicTab('sss')" id="tab-sss" class="academic-tab p-4 rounded-2xl text-left transition shadow-sm border-2 border-transparent bg-white hover:border-navy-200 text-navy-900">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Ages 14 – 17</span>
+                        <i class="fa-solid fa-graduation-cap text-navy-700"></i>
+                    </div>
+                    <div class="font-bold text-base sm:text-lg">Senior Secondary</div>
+                    <div class="text-xs text-slate-500 mt-0.5">SSS 1 – 3 (WAEC/NECO)</div>
+                </button>
+            </div>
+
+            <!-- Dynamic Academic Tab Content Panel -->
+            <div id="academic-display" class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden transition-all">
+                <!-- Populated dynamically via JS on load & click -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ADMISSIONS & INTERACTIVE NAIRA FEE ESTIMATOR -->
+    <section id="admissions" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-3 py-1 rounded-full bg-navy-900/10 text-navy-900 font-bold text-xs uppercase tracking-wider mb-3">
+                    Admissions & Transparency
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">
+                    Join the Elitomat Academy Family
+                </h2>
+                <p class="text-slate-600 mt-3">
+                    A straightforward 4-step enrollment process and transparent termly fee calculator tailored for parents across Kaduna.
+                </p>
+            </div>
+
+            <!-- 4-Step Admission Process -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-gold-400 transition">
+                    <span class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center mb-4">01</span>
+                    <h3 class="font-bold text-navy-900 text-lg mb-2">Online Inquiry & Form</h3>
+                    <p class="text-sm text-slate-600">Complete our online admission form or pick up a prospectus at our Barnawa GRA administrative office.</p>
+                </div>
+                <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-gold-400 transition">
+                    <span class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center mb-4">02</span>
+                    <h3 class="font-bold text-navy-900 text-lg mb-2">Entrance Assessment</h3>
+                    <p class="text-sm text-slate-600">Play-based readiness check for Early Years; CBT/written literacy & numeracy screening for Primary to SSS.</p>
+                </div>
+                <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-gold-400 transition">
+                    <span class="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center mb-4">03</span>
+                    <h3 class="font-bold text-navy-900 text-lg mb-2">Parent-Child Interview</h3>
+                    <p class="text-sm text-slate-600">A warm interaction with the Head of School to align on your child's learning goals and welfare needs.</p>
+                </div>
+                <div class="relative p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-gold-400 transition">
+                    <span class="w-10 h-10 rounded-xl bg-gold-500 text-navy-950 font-extrabold flex items-center justify-center mb-4">04</span>
+                    <h3 class="font-bold text-navy-900 text-lg mb-2">Admission Offer</h3>
+                    <p class="text-sm text-slate-600">Receive your official admission letter, student portal credentials, uniform pack, and welcome orientation.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Tuition & Termly Fee Calculator -->
+            <div id="fee-estimator" class="bg-navy-950 rounded-3xl p-6 sm:p-10 text-white shadow-2xl border border-navy-800">
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Controls -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-gold-400 text-xs font-bold uppercase tracking-widest">Interactive Fee Estimator (2026/2027)</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Estimate Termly School Fees</h3>
+                            <p class="text-slate-400 text-sm mt-1">Customize your child's section, accommodation type, Kaduna school bus route, and extracurricular clubs.</p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <!-- Academic Section -->
+                            <div>
+                                <label for="calc-section" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">1. Select School Section</label>
+                                <select id="calc-section" onchange="calculateFees()" class="w-full p-3.5 rounded-xl bg-navy-900 border border-navy-700 text-white text-sm font-medium focus:outline-none focus:border-gold-400">
+                                    <option value="prenursery">Pre-Nursery / Creche (₦95,000)</option>
+                                    <option value="nursery">Nursery 1 – 2 (₦110,000)</option>
+                                    <option value="primary" selected>Primary Basic 1 – 6 (₦135,000)</option>
+                                    <option value="jss">Junior Secondary JSS 1 – 3 (₦165,000)</option>
+                                    <option value="sss">Senior Secondary SSS 1 – 3 (₦185,000)</option>
+                                </select>
+                            </div>
+
+                            <!-- Day vs Boarding -->
+                            <div>
+                                <label for="calc-boarding" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">2. Enrollment Option</label>
+                                <select id="calc-boarding" onchange="calculateFees()" class="w-full p-3.5 rounded-xl bg-navy-900 border border-navy-700 text-white text-sm font-medium focus:outline-none focus:border-gold-400">
+                                    <option value="day">Day Student (₦0)</option>
+                                    <option value="boarding">Full Boarding House - JSS/SSS Only (+₦140,000)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Kaduna Bus Route -->
+                        <div>
+                            <label for="calc-bus" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">3. School Shuttle Route (Kaduna Metropolis)</label>
+                            <select id="calc-bus" onchange="calculateFees()" class="w-full p-3.5 rounded-xl bg-navy-900 border border-navy-700 text-white text-sm font-medium focus:outline-none focus:border-gold-400">
+                                <option value="0">No School Bus (Parent Drop-off / Pick-up) — ₦0</option>
+                                <option value="30000">Zone A: Barnawa / Narayi / Sabon Tasha — ₦30,000 / term</option>
+                                <option value="38000">Zone B: Ungwan Rimi / Malali / Kabala Costain — ₦38,000 / term</option>
+                                <option value="45000">Zone C: Kawo / Kaduna North / Gonin Gora — ₦45,000 / term</option>
+                            </select>
+                        </div>
+
+                        <!-- Optional Co-curriculars -->
+                        <div>
+                            <span class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2.5">4. Optional Enrichment & Development Add-ons</span>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-navy-900/80 border border-navy-800 cursor-pointer hover:border-gold-500/50 transition">
+                                    <input type="checkbox" id="addon-robotics" value="15000" onchange="calculateFees()" class="w-4 h-4 accent-gold-500 rounded">
+                                    <div class="text-sm">
+                                        <div class="font-semibold text-white">Coding & Robotics Lab</div>
+                                        <div class="text-xs text-slate-400">+₦15,000 / term</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 p-3.5 rounded-xl bg-navy-900/80 border border-navy-800 cursor-pointer hover:border-gold-500/50 transition">
+                                    <input type="checkbox" id="addon-lunch" value="25000" onchange="calculateFees()" class="w-4 h-4 accent-gold-500 rounded">
+                                    <div class="text-sm">
+                                        <div class="font-semibold text-white">Nutritious Hot Lunch Plan</div>
+                                        <div class="text-xs text-slate-400">+₦25,000 / term</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Boarding Eligibility Warning -->
+                        <div id="boarding-warning" class="hidden p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs flex items-center gap-2.5">
+                            <i class="fa-solid fa-circle-info text-gold-400 text-base"></i>
+                            <span>Note: Full Boarding is available exclusively for Junior Secondary (JSS 1–3) and Senior Secondary (SSS 1–3) students. Day rate applied.</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Fee Breakdown Summary Card -->
+                    <div class="lg:col-span-5 bg-navy-900 rounded-2xl p-6 border border-navy-800 space-y-5">
+                        <div class="flex items-center justify-between border-b border-navy-800 pb-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Estimated Invoice</span>
+                                <h4 class="font-bold text-lg text-white">Termly Fee Summary</h4>
+                            </div>
+                            <i class="fa-solid fa-receipt text-2xl text-gold-400/60"></i>
+                        </div>
+
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between text-slate-300">
+                                <span>Base Tuition & Lab Levy:</span>
+                                <span id="breakdown-tuition" class="font-semibold text-white">₦135,000</span>
+                            </div>
+                            <div class="flex justify-between text-slate-300">
+                                <span>Boarding Accommodation:</span>
+                                <span id="breakdown-boarding" class="font-semibold text-white">₦0</span>
+                            </div>
+                            <div class="flex justify-between text-slate-300">
+                                <span>Kaduna Shuttle Bus:</span>
+                                <span id="breakdown-bus" class="font-semibold text-white">₦0</span>
+                            </div>
+                            <div class="flex justify-between text-slate-300">
+                                <span>Enrichment Add-ons:</span>
+                                <span id="breakdown-addons" class="font-semibold text-white">₦0</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-navy-800 flex items-baseline justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Estimated Total / Term</span>
+                            <span id="breakdown-total" class="text-2xl sm:text-3xl font-extrabold text-gold-400">₦135,000</span>
+                        </div>
+
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            * Sibling discount of 10% applies automatically for 3rd child and above. One-time acceptance & uniform pack fees apply to new intakes only.
+                        </p>
+
+                        <button onclick="openAdmissionModalWithSection()" class="w-full py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                            <span>Apply for Selected Section</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CAMPUS FACILITIES & CO-CURRICULAR LIFE -->
+    <section id="campus" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-700 font-bold text-xs uppercase tracking-wider mb-3">
+                        Beyond the Classroom
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">
+                        Campus Facilities & Student Life
+                    </h2>
+                </div>
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterCampus('all')" class="campus-filter active-filter px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition">All Facilities</button>
+                    <button onclick="filterCampus('academics')" class="campus-filter px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">Labs & E-Library</button>
+                    <button onclick="filterCampus('clubs')" class="campus-filter px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">Clubs & Sports</button>
+                    <button onclick="filterCampus('welfare')" class="campus-filter px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition">Health & Transport</button>
+                </div>
+            </div>
+
+            <!-- Facilities Grid -->
+            <div id="campus-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div data-category="academics" class="campus-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200 transition">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="images/classroom-biology.jpg" 
+                             onerror="this.src='https://placehold.co/800x500/0F294A/FCD34D?text=STEM+%26+ICT+Lab'" 
+                             alt="STEM and ICT Lab" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-navy-900/90 text-gold-400 text-xs font-bold">STEM & Robotics</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-navy-900 text-lg mb-2">Modern Science & ICT Suites</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Dedicated Physics, Chemistry, Biology, and Computer-Based Testing (CBT) laboratories equipped for practical WAEC/NECO mastery.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div data-category="academics" class="campus-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200 transition">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="images/teacher-portrait.jpg" 
+                             onerror="this.src='https://placehold.co/800x500/163A69/FFFFFF?text=Digital+E-Library'" 
+                             alt="School Library" style="object-position:50% 30%" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-navy-900/90 text-gold-400 text-xs font-bold">E-Library</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-navy-900 text-lg mb-2">Digital & Print Resource Library</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Over 8,000 physical volumes paired with offline-accessible digital encyclopedias, JAMB/UTME prep portals, and quiet reading zones.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div data-category="clubs" class="campus-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200 transition">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="images/kindergarten-class.jpg" 
+                             onerror="this.src='https://placehold.co/800x500/0F294A/FCD34D?text=Sports+Complex'" 
+                             alt="Sports Complex" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-bold">Athletics & Sports</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-navy-900 text-lg mb-2">Sports Arena & Early Years Playpark</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Standard football pitch, basketball & volleyball courts, athletics track, plus a cushioned outdoor Montessori playpark for Pre-Nursery.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div data-category="clubs" class="campus-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200 transition">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="images/students-group-girls.jpg" 
+                             onerror="this.src='https://placehold.co/800x500/163A69/FFFFFF?text=Student+Clubs'" 
+                             alt="Student Clubs" style="object-position:50% 80%" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-gold-500 text-navy-950 text-xs font-bold">Co-Curricular</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-navy-900 text-lg mb-2">Vibrant Clubs & Societies</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">JETS Club, Literary & Debating Society, Press Club, Red Cross, Cultural Dance, Coding & Chess Clubs fostering leadership beyond exams.</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div data-category="welfare" class="campus-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200 transition">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/0F294A/FCD34D?text=School+Sick+Bay'" 
+                             alt="School Clinic" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Health & Welfare</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-navy-900 text-lg mb-2">Well-Equipped School Clinic</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Staffed full-time by qualified pediatric nurses with direct emergency partnership with top hospitals in Kaduna Metropolis.</p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div data-category="welfare" class="campus-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200 transition">
+                    <div class="relative h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x500/163A69/FFFFFF?text=GPS+School+Buses'" 
+                             alt="School Transport Fleet" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Safe Transport</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-navy-900 text-lg mb-2">GPS-Tracked Kaduna Shuttle Fleet</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Air-conditioned buses with trained female minders covering Barnawa, Sabon Tasha, Ungwan Rimi, Malali, Kawo, and Gonin Gora.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. INTERACTIVE NEWS, EVENTS & ACADEMIC CALENDAR -->
+    <section id="calendar" class="py-16 sm:py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-navy-900/10 text-navy-900 font-bold text-xs uppercase tracking-wider mb-3">
+                        2026/2027 Session Highlights
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">
+                        Academic Calendar & Upcoming Events
+                    </h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterEvents('all')" class="event-filter px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white transition">All Dates</button>
+                    <button onclick="filterEvents('academic')" class="event-filter px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Term & Exams</button>
+                    <button onclick="filterEvents('community')" class="event-filter px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Sports & PTA</button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="events-list">
+                <!-- Event 1 -->
+                <div data-event="academic" class="event-card p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="px-3 py-1.5 rounded-xl bg-navy-900 text-white text-center">
+                                <span class="block text-xs uppercase text-gold-400 font-bold">JAN</span>
+                                <span class="block text-xl font-extrabold leading-none">12</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-bold">Resumption</span>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-lg mb-2">Second Term Resumption</h3>
+                        <p class="text-sm text-slate-600">Boarders return on Sunday, Jan 11 by 4:00 PM. Day classes commence promptly at 7:45 AM across all sections.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500 flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-gold-600"></i> 07:45 AM • All Campuses
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div data-event="community" class="event-card p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="px-3 py-1.5 rounded-xl bg-navy-900 text-white text-center">
+                                <span class="block text-xs uppercase text-gold-400 font-bold">FEB</span>
+                                <span class="block text-xl font-extrabold leading-none">14</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">PTA Forum</span>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-lg mb-2">General PTA & Open Day</h3>
+                        <p class="text-sm text-slate-600">Parents review mid-term continuous assessment scripts with teachers and deliberate on STEM digital upgrades.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500 flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-gold-600"></i> 10:00 AM • School Auditorium
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div data-event="community" class="event-card p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="px-3 py-1.5 rounded-xl bg-navy-900 text-white text-center">
+                                <span class="block text-xs uppercase text-gold-400 font-bold">MAR</span>
+                                <span class="block text-xl font-extrabold leading-none">06</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Athletics</span>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-lg mb-2">15th Annual Inter-House Sports</h3>
+                        <p class="text-sm text-slate-600">Blue, Yellow, Green, and Red Houses compete in track & field, march past, and Early Years novelty races.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500 flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-gold-600"></i> 09:00 AM • Main Sports Field
+                    </div>
+                </div>
+
+                <!-- Event 4 -->
+                <div data-event="academic" class="event-card p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="px-3 py-1.5 rounded-xl bg-navy-900 text-white text-center">
+                                <span class="block text-xs uppercase text-gold-400 font-bold">APR</span>
+                                <span class="block text-xl font-extrabold leading-none">18</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">Admissions</span>
+                        </div>
+                        <h3 class="font-bold text-navy-900 text-lg mb-2">2026/2027 Entrance Exam (Batch A)</h3>
+                        <p class="text-sm text-slate-600">Placement screening for prospective Basic 1–5, JSS 1, and SSS 1 candidates across Kaduna State.</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200 text-xs text-slate-500 flex items-center gap-2">
+                        <i class="fa-regular fa-clock text-gold-600"></i> 09:00 AM • ICT & Exam Hall
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. PARENT TESTIMONIALS & FREQUENTLY ASKED QUESTIONS -->
+    <section id="faq" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Parent Reviews -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-700 font-bold text-xs uppercase tracking-wider mb-3">
+                            Voices of Kaduna Parents
+                        </span>
+                        <h2 class="font-serif text-3xl font-bold text-navy-900">
+                            Trusted by Families Across Kaduna
+                        </h2>
+                        <p class="text-slate-600 text-sm mt-2">
+                            Hear from parents whose children have grown from Pre-Nursery through Senior Secondary School at Elitomat Academy.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                            <div class="flex items-center gap-1 text-gold-500 text-xs mb-2">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-sm text-slate-700 italic leading-relaxed">
+                                "All three of my children started in Pre-Nursery here in Barnawa. My eldest scored 318 in JAMB UTME and 8 A's in WAEC last year. Their moral discipline and STEM labs are unmatched in Kaduna."
+                            </p>
+                            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-navy-900 text-gold-400 font-bold text-xs flex items-center justify-center">MA</div>
+                                <div>
+                                    <div class="font-bold text-navy-900 text-xs">Alhaji Mahmud Abdullahi</div>
+                                    <div class="text-[11px] text-slate-500">Parent (Nursery, Primary & SSS Alumni) • Malali, Kaduna</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                            <div class="flex items-center gap-1 text-gold-500 text-xs mb-2">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-sm text-slate-700 italic leading-relaxed">
+                                "The GPS-tracked school bus from Sabon Tasha and the warm Montessori teachers give me complete peace of mind every workday."
+                            </p>
+                            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 font-bold text-xs flex items-center justify-center">CE</div>
+                                <div>
+                                    <div class="font-bold text-navy-900 text-xs">Dr. (Mrs.) Chidinma Eze</div>
+                                    <div class="text-[11px] text-slate-500">Parent (Pre-Nursery & Basic 3) • Sabon Tasha, Kaduna</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive FAQ Accordion -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="mb-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-navy-900/10 text-navy-900 font-bold text-xs uppercase tracking-wider mb-3">
+                            Parent Questions Answered
+                        </span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">
+                            Frequently Asked Questions
+                        </h3>
+                    </div>
+
+                    <div class="space-y-3" id="faq-accordion">
+                        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                            <button onclick="toggleFaq(0)" class="w-full px-5 py-4 text-left font-bold text-navy-900 text-sm sm:text-base flex items-center justify-between gap-4 hover:bg-slate-50 transition">
+                                <span>What is the minimum entry age for Pre-Nursery / Creche?</span>
+                                <i id="faq-icon-0" class="fa-solid fa-chevron-down text-gold-600 text-xs transition-transform"></i>
+                            </button>
+                            <div id="faq-body-0" class="px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                                Children are admitted into our Creche & Pre-Nursery section from <strong>18 months (1.5 years)</strong> old. Our Early Years wing features trained pediatric minders, cushioned play zones, and dedicated nap rooms.
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                            <button onclick="toggleFaq(1)" class="w-full px-5 py-4 text-left font-bold text-navy-900 text-sm sm:text-base flex items-center justify-between gap-4 hover:bg-slate-50 transition">
+                                <span>Which examinations do Senior Secondary (SSS 3) students sit for?</span>
+                                <i id="faq-icon-1" class="fa-solid fa-chevron-down text-gold-600 text-xs transition-transform"></i>
+                            </button>
+                            <div id="faq-body-1" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                                Elitomat Academy is an accredited center for <strong>WAEC (WASSCE), NECO (SSCE), and JAMB UTME</strong> preparation. Optional Cambridge IGCSE & SAT coaching tracks are also available for students targeting international universities.
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                            <button onclick="toggleFaq(2)" class="w-full px-5 py-4 text-left font-bold text-navy-900 text-sm sm:text-base flex items-center justify-between gap-4 hover:bg-slate-50 transition">
+                                <span>Are boarding facilities available for both boys and girls?</span>
+                                <i id="faq-icon-2" class="fa-solid fa-chevron-down text-gold-600 text-xs transition-transform"></i>
+                            </button>
+                            <div id="faq-body-2" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                                Yes. Separate, modern, and 24/7-guarded hostels for boys and girls are available exclusively for <strong>Junior Secondary (JSS 1–3) and Senior Secondary (SSS 1–3)</strong> students, supervised by resident housemasters, housemistresses, and a resident nurse.
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                            <button onclick="toggleFaq(3)" class="w-full px-5 py-4 text-left font-bold text-navy-900 text-sm sm:text-base flex items-center justify-between gap-4 hover:bg-slate-50 transition">
+                                <span>Do you offer sibling discounts or installment payment plans?</span>
+                                <i id="faq-icon-3" class="fa-solid fa-chevron-down text-gold-600 text-xs transition-transform"></i>
+                            </button>
+                            <div id="faq-body-3" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                                Yes! Families with 3 or more biological children enrolled at Elitomat Academy receive an automatic <strong>10% tuition discount</strong> on the 3rd and subsequent children. Flexible two-tranche termly payment plans can also be arranged through the Bursary office.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CONTACT & KADUNA LOCATION SECTION -->
+    <section id="contact" class="py-16 sm:py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                <!-- Contact Details & Kaduna Map Card -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-gold-400 text-xs font-bold uppercase tracking-widest">Visit Our Kaduna Campus</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">We Would Love to Welcome You</h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-2">
+                            Schedule a guided campus tour in Barnawa GRA, Kaduna to inspect our classrooms, laboratories, and boarding facilities firsthand.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-white/5 border border-white/10">
+                            <div class="w-11 h-11 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Main Campus Address</h4>
+                                <p class="text-sm text-slate-300 mt-0.5">Plot 14–18 Samuel Avenue, Off Mozambik Road, Barnawa GRA Phase II, Kaduna South, Kaduna State, Nigeria.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Admissions Desk</h4>
+                                    <p class="text-xs text-slate-300 mt-1">+234 803 555 0192</p>
+                                    <p class="text-xs text-slate-300">+234 809 444 0193</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/5 border border-white/10">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-white text-sm">Official Email</h4>
+                                    <p class="text-xs text-slate-300 mt-1">admissions@samuelschools.edu.ng</p>
+                                    <p class="text-xs text-slate-300">info@samuelschools.edu.ng</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Kaduna Visual Map Card -->
+                    <div class="rounded-2xl overflow-hidden border border-white/15 bg-navy-950 p-5 relative">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Kaduna Metropolis Location Pin</span>
+                            </div>
+                            <span class="text-xs text-gold-400 font-semibold">10.4789° N, 7.4383° E</span>
+                        </div>
+                        <div class="rounded-xl bg-navy-900 border border-navy-800 p-5 relative overflow-hidden">
+                            <!-- Stylized Vector Map of Kaduna Landmarks -->
+                            <svg class="w-full h-40 text-navy-700" viewBox="0 0 400 160" fill="none">
+                                <path d="M0 40 Q 120 60, 220 30 T 400 50" stroke="currentColor" stroke-width="6" />
+                                <path d="M80 0 L 140 160" stroke="currentColor" stroke-width="4" />
+                                <path d="M260 0 L 230 160" stroke="currentColor" stroke-width="4" />
+                                <path d="M0 120 Q 180 100, 400 130" stroke="#1E4E8C" stroke-width="8" stroke-dasharray="6 4"/>
+                                <!-- Pin -->
+                                <circle cx="200" cy="80" r="22" fill="#F59E0B" fill-opacity="0.2"/>
+                                <circle cx="200" cy="80" r="8" fill="#F59E0B"/>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                                <div class="bg-navy-950/95 border border-gold-400/50 px-4 py-2 rounded-xl shadow-lg text-center mt-14">
+                                    <p class="text-xs font-bold text-white">Elitomat Academy, Barnawa GRA</p>
+                                    <p class="text-[11px] text-gold-400">5 mins from Kaduna River Bridge / Sabo Expressway</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Parent Inquiry Form -->
+                <div class="lg:col-span-6">
+                    <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <h3 class="font-serif text-2xl font-bold text-navy-900">Send an Inquiry or Book a Campus Tour</h3>
+                        <p class="text-sm text-slate-500 mt-1 mb-6">Our Kaduna admissions counselor responds within 2 working hours (Mon – Fri, 8:00 AM – 4:00 PM).</p>
+
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Parent / Guardian Name *</label>
+                                    <input type="text" required placeholder="e.g., Engr. Musa Ibrahim" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Phone Number (WhatsApp) *</label>
+                                    <input type="tel" required placeholder="e.g., 0803 123 4567" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Email Address</label>
+                                    <input type="email" placeholder="parent@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Section of Interest</label>
+                                    <select class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900 bg-white">
+                                        <option>Pre-Nursery / Creche</option>
+                                        <option>Nursery 1 – 2</option>
+                                        <option>Primary (Basic 1 – 6)</option>
+                                        <option>Junior Secondary (JSS 1 – 3)</option>
+                                        <option>Senior Secondary (SSS 1 – 3)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Your Message / Preferred Visit Date *</label>
+                                <textarea rows="4" required placeholder="Tell us about your child's current class or request a tour date..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-gold-400"></i>
+                                <span>Submit Inquiry to Elitomat Academy</span>
+                            </button>
+                        </form>
+
+                        <!-- Confirmation Box -->
+                        <div id="contact-success" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+                            <div class="flex items-center gap-2 font-bold mb-1">
+                                <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>
+                                <span>Message Received!</span>
+                            </div>
+                            <p>Thank you for contacting <strong>Elitomat Academy</strong>. Our Admissions Officer will call you shortly to assist with your request.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-navy-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-navy-800">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-navy-900 border border-gold-400 flex items-center justify-center text-gold-400 font-bold">
+                            <img src="images/logo.png" alt="Elitomat Academy logo" class="w-full h-full object-cover rounded-[10px]">
+                        </div>
+                        <span class="text-lg font-extrabold text-white tracking-tight">ELITOMAT ACADEMY</span>
+                    </div>
+                    <p class="text-xs leading-relaxed">
+                        Approved by the Kaduna State Ministry of Education, WAEC, and NECO. Nurturing intellectually sound and morally upright leaders from Pre-Nursery to Senior Secondary School.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Academic Divisions</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#academics" onclick="selectAcademicTab('early')" class="hover:text-gold-400 transition">Pre-Nursery & Montessori Creche</a></li>
+                        <li><a href="#academics" onclick="selectAcademicTab('early')" class="hover:text-gold-400 transition">Nursery 1 & Nursery 2</a></li>
+                        <li><a href="#academics" onclick="selectAcademicTab('primary')" class="hover:text-gold-400 transition">Primary School (Basic 1–6)</a></li>
+                        <li><a href="#academics" onclick="selectAcademicTab('jss')" class="hover:text-gold-400 transition">Junior Secondary (JSS 1–3)</a></li>
+                        <li><a href="#academics" onclick="selectAcademicTab('sss')" class="hover:text-gold-400 transition">Senior Secondary (SSS 1–3)</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="openAdmissionModal()" class="hover:text-gold-400 transition">Online Admission Form</button></li>
+                        <li><a href="#fee-estimator" class="hover:text-gold-400 transition">2026/2027 Fee Estimator</a></li>
+                        <li><button onclick="openPortalModal()" class="hover:text-gold-400 transition">Parent & Student E-Portal</button></li>
+                        <li><a href="#calendar" class="hover:text-gold-400 transition">Termly Academic Calendar</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Office Hours (Kaduna)</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>Mon – Thu: 7:30 AM – 4:00 PM</li>
+                        <li>Friday: 7:30 AM – 1:30 PM</li>
+                        <li>Saturday (Tours): 10:00 AM – 2:00 PM</li>
+                        <li class="text-gold-400 pt-1 font-semibold">Barnawa GRA, Kaduna State</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+                <p>&copy; 2026 Elitomat Academy. All Rights Reserved.</p>
+                <p class="text-slate-500">Motto: <span class="text-gold-400 italic">"Knowledge, Character & Service"</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: ONLINE ADMISSION APPLICATION MODAL               -->
+    <!-- ========================================================= -->
+    <div id="admission-modal" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden border border-slate-200">
+                <!-- Modal Header -->
+                <div class="bg-navy-900 text-white px-6 py-5 flex items-center justify-between">
+                    <div>
+                        <span class="text-gold-400 text-xs font-bold uppercase tracking-wider">2026/2027 Intake</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold">Online Admission Application</h3>
+                    </div>
+                    <button onclick="closeAdmissionModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition" aria-label="Close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Application Form -->
+                <form id="admission-form" onsubmit="handleAdmissionSubmit(event)" class="p-6 sm:p-8 space-y-5">
+                    <div class="bg-gold-50 border border-gold-200 rounded-xl p-3.5 text-xs text-amber-900 flex items-center gap-2.5">
+                        <i class="fa-solid fa-sparkles text-gold-600 text-base"></i>
+                        <span>Fill in accurate details below to generate an instant Admission Application Slip & Reference ID.</span>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Child's Full Name *</label>
+                            <input type="text" id="app-student-name" required placeholder="Surname First, e.g., Okafor David" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Date of Birth *</label>
+                            <input type="date" id="app-dob" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Applying For Class *</label>
+                            <select id="app-class" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-navy-900">
+                                <option value="Pre-Nursery / Creche">Pre-Nursery / Creche</option>
+                                <option value="Nursery 1">Nursery 1</option>
+                                <option value="Nursery 2">Nursery 2</option>
+                                <option value="Primary (Basic 1 - 6)" selected>Primary (Basic 1 – 6)</option>
+                                <option value="Junior Secondary (JSS 1 - 3)">Junior Secondary (JSS 1 – 3)</option>
+                                <option value="Senior Secondary (SSS 1 - 3)">Senior Secondary (SSS 1 – 3)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Gender *</label>
+                            <select id="app-gender" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-navy-900">
+                                <option>Male</option>
+                                <option>Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Parent / Guardian Full Name *</label>
+                            <input type="text" id="app-parent-name" required placeholder="e.g., Barr. (Mrs.) Grace Okafor" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Parent Phone Number *</label>
+                            <input type="tel" id="app-phone" required placeholder="e.g., 0803 000 0000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Residential Area in Kaduna *</label>
+                        <input type="text" id="app-address" required placeholder="e.g., Barnawa Phase 1, Kaduna" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-900">
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-end">
+                        <button type="button" onclick="closeAdmissionModal()" class="px-5 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">Cancel</button>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2">
+                            <span>Generate Application Slip</span>
+                            <i class="fa-solid fa-file-signature text-gold-400"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Instant Admission Receipt Preview (Hidden until submitted) -->
+                <div id="admission-receipt" class="hidden p-6 sm:p-8 space-y-5">
+                    <div class="text-center space-y-2">
+                        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h4 class="font-serif text-2xl font-bold text-navy-900">Application Submitted Successfully!</h4>
+                        <p class="text-sm text-slate-600">Please save your Application Reference Number below for your Kaduna campus screening.</p>
+                    </div>
+
+                    <div class="bg-slate-50 border-2 border-dashed border-navy-200 rounded-2xl p-5 space-y-2.5 text-sm">
+                        <div class="flex justify-between border-b border-slate-200 pb-2">
+                            <span class="text-slate-500">Application Ref ID:</span>
+                            <span id="rec-ref" class="font-mono font-extrabold text-navy-900">SSK-2026-8492</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Candidate Name:</span>
+                            <span id="rec-name" class="font-bold text-slate-800">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Class Applied:</span>
+                            <span id="rec-class" class="font-bold text-gold-700">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Parent / Guardian:</span>
+                            <span id="rec-parent" class="font-semibold text-slate-800">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Screening Venue:</span>
+                            <span class="font-semibold text-slate-800">Barnawa GRA Campus, Kaduna</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="resetAdmissionModal()" class="flex-1 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">New Application</button>
+                        <button onclick="closeAdmissionModal()" class="flex-1 py-3 rounded-xl bg-navy-900 text-white font-bold text-sm hover:bg-navy-800">Done</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: STUDENT / PARENT E-PORTAL PREVIEW MODAL          -->
+    <!-- ========================================================= -->
+    <div id="portal-modal" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+        <div class="min-h-full flex items-center justify-center">
+            <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden border border-slate-200">
+                <!-- Header -->
+                <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-graduation-cap text-gold-400 text-xl"></i>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">Elitomat Academy E-Portal</h3>
+                            <p class="text-xs text-slate-300">Parent & Student Academic Management System</p>
+                        </div>
+                    </div>
+                    <button onclick="closePortalModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Step 1: Login Screen -->
+                <div id="portal-login-view" class="p-6 sm:p-8 max-w-md mx-auto space-y-5">
+                    <div class="text-center">
+                        <h4 class="font-serif text-2xl font-bold text-navy-900">Portal Sign In</h4>
+                        <p class="text-xs text-slate-500 mt-1">Use the pre-filled demo credentials below to preview a student's termly result & fee status.</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Admission Number</label>
+                            <input type="text" id="portal-id" value="SSK/JSS2/2026/042" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono bg-slate-50">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Parent PIN / Password</label>
+                            <input type="password" id="portal-pin" value="123456" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50">
+                        </div>
+                    </div>
+
+                    <button onclick="loginDemoPortal()" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <span>Launch Student Dashboard Demo</span>
+                        <i class="fa-solid fa-arrow-right text-gold-400"></i>
+                    </button>
+                </div>
+
+                <!-- Step 2: Live Demo Dashboard -->
+                <div id="portal-dashboard-view" class="hidden p-6 sm:p-8 space-y-6 bg-slate-50">
+                    <!-- Student Profile Strip -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center text-lg">
+                                AO
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-navy-900">Amina Oluwaseun Danjuma</h4>
+                                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">ACTIVE</span>
+                                </div>
+                                <p class="text-xs text-slate-500">ID: SSK/JSS2/2026/042 • Class: <strong>JSS 2 Gold</strong> • House: <strong>Blue House</strong></p>
+                            </div>
+                        </div>
+                        <button onclick="logoutDemoPortal()" class="text-xs font-bold text-rose-600 hover:underline self-start sm:self-center">
+                            <i class="fa-solid fa-right-from-bracket mr-1"></i> Sign Out
+                        </button>
+                    </div>
+
+                    <!-- Quick Metrics -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200">
+                            <span class="text-xs text-slate-500 block">Term Average</span>
+                            <span class="text-xl sm:text-2xl font-extrabold text-navy-900">86.4%</span>
+                            <span class="text-[11px] text-emerald-600 font-semibold block">Grade: A (Distinction)</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200">
+                            <span class="text-xs text-slate-500 block">Attendance</span>
+                            <span class="text-xl sm:text-2xl font-extrabold text-navy-900">98.5%</span>
+                            <span class="text-[11px] text-slate-500 block">64 / 65 School Days</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200">
+                            <span class="text-xs text-slate-500 block">Term Fee Status</span>
+                            <span class="text-xl sm:text-2xl font-extrabold text-emerald-600">CLEARED</span>
+                            <span class="text-[11px] text-slate-500 block">Receipt #SSK-9914</span>
+                        </div>
+                    </div>
+
+                    <!-- Sample Termly Result Table -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                        <div class="px-4 py-3 bg-navy-900 text-white text-xs font-bold uppercase tracking-wider flex justify-between">
+                            <span>First Term Continuous Assessment & Exam Summary</span>
+                            <span class="text-gold-400">2026/2027</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                                    <tr>
+                                        <th class="py-2.5 px-4">Subject</th>
+                                        <th class="py-2.5 px-3 text-center">CA (40)</th>
+                                        <th class="py-2.5 px-3 text-center">Exam (60)</th>
+                                        <th class="py-2.5 px-3 text-center">Total</th>
+                                        <th class="py-2.5 px-4 text-right">Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-semibold text-navy-900">Mathematics</td>
+                                        <td class="py-2.5 px-3 text-center">36</td>
+                                        <td class="py-2.5 px-3 text-center">54</td>
+                                        <td class="py-2.5 px-3 text-center font-bold">90</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-emerald-600">A1</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-semibold text-navy-900">English Studies</td>
+                                        <td class="py-2.5 px-3 text-center">34</td>
+                                        <td class="py-2.5 px-3 text-center">50</td>
+                                        <td class="py-2.5 px-3 text-center font-bold">84</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-emerald-600">A1</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-semibold text-navy-900">Basic Science & Tech</td>
+                                        <td class="py-2.5 px-3 text-center">35</td>
+                                        <td class="py-2.5 px-3 text-center">53</td>
+                                        <td class="py-2.5 px-3 text-center font-bold">88</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-emerald-600">A1</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-semibold text-navy-900">Coding & Robotics</td>
+                                        <td class="py-2.5 px-3 text-center">38</td>
+                                        <td class="py-2.5 px-3 text-center">55</td>
+                                        <td class="py-2.5 px-3 text-center font-bold">93</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-emerald-600">A1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- INTERACTIVE JAVASCRIPT LOGIC                              -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. Academic Pathways Data (Pre-Nursery to Senior Secondary)
+        const academicData = {
+            early: {
+                badge: "Early Years Foundation Stage (EYFS) • Ages 1.5 – 5",
+                title: "Pre-Nursery, Creche & Nursery School",
+                subtitle: "Montessori-inspired, play-based discovery in a warm, colorful, and ultra-safe Kaduna environment.",
+                description: "At Elitomat Academy Early Years, we recognize that a child's earliest experiences shape their lifelong attitude toward learning. Our certified Montessori caregivers nurture curiosity, speech clarity, fine motor skills, and emotional confidence.",
+                subjects: [
+                    "Jolly Phonics & Early Literacy",
+                    "Montessori Sensorial & Numeracy",
+                    "Practical Life & Etiquette",
+                    "Rhymes, Music & Creative Art",
+                    "Social & Emotional Development",
+                    "Discovery & Nature Play"
+                ],
+                highlights: [
+                    "Dedicated nap rooms & pediatric minder supervision",
+                    "Cushioned outdoor playground & indoor sensory corners",
+                    "Daily digital parent updates on feeding & milestones"
+                ],
+                image: "images/kindergarten-class.jpg",
+                fallback: "https://placehold.co/800x600/0F294A/FCD34D?text=Pre-Nursery+%26+Nursery",
+                sectionKey: "nursery"
+            },
+            primary: {
+                badge: "Basic Education • Ages 6 – 11 (Basic 1 – 6)",
+                title: "Elitomat Academy Primary School",
+                subtitle: "A dynamic blend of the Nigerian NERDC and British Cambridge Primary curricula.",
+                description: "Our Primary division builds strong analytical, reading, and quantitative reasoning skills. Pupils transition from learning-to-read to reading-to-learn while gaining hands-on exposure to ICT, French, and moral leadership.",
+                subjects: [
+                    "Mathematics & Quantitative Reasoning",
+                    "English Language, Diction & Literature",
+                    "Basic Science & Information Technology",
+                    "National Values & Civic Education",
+                    "French Language & Cultural Studies",
+                    "Creative Arts, Handcraft & PHE"
+                ],
+                highlights: [
+                    "100% Common Entrance & Junior Secondary placement record",
+                    "Weekly mental maths, spelling bee & reading clinics",
+                    "Interactive smart-boards in air-conditioned classrooms"
+                ],
+                image: "images/kindergarten-class.jpg", position: "12% 50%",
+                fallback: "https://placehold.co/800x600/163A69/FFFFFF?text=Primary+Basic+1-6",
+                sectionKey: "primary"
+            },
+            jss: {
+                badge: "Upper Basic Education • Ages 11 – 14 (JSS 1 – 3)",
+                title: "Junior Secondary School (JSS)",
+                subtitle: "Preparing well-rounded adolescents for NECO BECE, Kaduna State BECE, and STEM innovation.",
+                description: "Junior Secondary students explore broad academic and pre-vocational disciplines to discover their natural strengths before senior specialization. Coding, robotics, and public speaking are woven into weekly timetables.",
+                subjects: [
+                    "Mathematics & English Studies",
+                    "Basic Science & Basic Technology",
+                    "Business Studies & Pre-Vocational Studies",
+                    "Coding, Robotics & Digital Literacy",
+                    "Nigerian Languages (Hausa / Igbo / Yoruba) & French",
+                    "Social Studies, Security & Civic Education"
+                ],
+                highlights: [
+                    "Intensive BECE preparation with CBT mock examinations",
+                    "Junior Engineers, Technicians & Scientists (JETS) mentorship",
+                    "Optional supervised Boarding House in Barnawa GRA"
+                ],
+                image: "images/classroom-biology.jpg", position: "78% 50%",
+                fallback: "https://placehold.co/800x600/0F294A/FCD34D?text=Junior+Secondary+JSS",
+                sectionKey: "jss"
+            },
+            sss: {
+                badge: "Senior Secondary & University Prep • Ages 14 – 17 (SSS 1 – 3)",
+                title: "Senior Secondary School (SSS)",
+                subtitle: "Specialized Science, Commercial, and Arts/Humanities streams engineered for WAEC, NECO & JAMB UTME excellence.",
+                description: "Our Senior Secondary academy grooms disciplined scholars for admission into top Nigerian and international universities. Students receive personalized career counseling, intensive lab practicals, and CBT exam mastery.",
+                subjects: [
+                    "Science Stream: Physics, Chemistry, Biology, Further Maths, Agric",
+                    "Commercial Stream: Financial Accounting, Commerce, Economics, Marketing",
+                    "Arts/Humanities Stream: Literature-in-English, Government, CRS/IRS, History",
+                    "Compulsory Core: English, General Mathematics, Civic Education & Data Processing"
+                ],
+                highlights: [
+                    "Consistent 100% 5-credit pass rate (including English & Maths) in WASSCE/NECO",
+                    "Dedicated JAMB UTME Computer-Based Test (CBT) training center",
+                    "University admission & scholarship guidance counseling"
+                ],
+                image: "images/graduate-sss.jpg",
+                fallback: "https://placehold.co/800x600/163A69/FCD34D?text=Senior+Secondary+SSS",
+                sectionKey: "sss"
+            }
+        };
+
+        // Render Academic Tab Content
+        function selectAcademicTab(key) {
+            const data = academicData[key];
+            if (!data) return;
+
+            // Update Tab Button Active States
+            document.querySelectorAll('.academic-tab').forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white', 'border-navy-900');
+                btn.classList.add('bg-white', 'text-navy-900', 'border-transparent');
+                // Reset inner subtitle colors
+                const sub = btn.querySelector('div:last-child');
+                if (sub) {
+                    sub.classList.remove('text-slate-300');
+                    sub.classList.add('text-slate-500');
+                }
+            });
+
+            const activeBtn = document.getElementById(`tab-${key}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-navy-900', 'border-transparent');
+                activeBtn.classList.add('bg-navy-900', 'text-white', 'border-navy-900');
+                const sub = activeBtn.querySelector('div:last-child');
+                if (sub) {
+                    sub.classList.remove('text-slate-500');
+                    sub.classList.add('text-slate-300');
+                }
+            }
+
+            // Render Content Card
+            const container = document.getElementById('academic-display');
+            container.innerHTML = `
+                <div class="grid lg:grid-cols-12">
+                    <div class="lg:col-span-5 relative min-h-[280px] lg:min-h-full">
+                        <img src="${data.image}" onerror="this.src='${data.fallback}'" alt="${data.title}" class="w-full h-full object-cover" style="object-position:${data.position || 'center'}">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Elitomat Academy Kaduna</span>
+                                <p class="text-sm font-semibold mt-0.5">${data.badge}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 p-6 sm:p-10 space-y-6">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-lg bg-navy-50 text-navy-900 text-xs font-bold mb-2">${data.badge}</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">${data.title}</h3>
+                            <p class="text-gold-700 font-semibold text-sm mt-1">${data.subtitle}</p>
+                        </div>
+
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">${data.description}</p>
+
+                        <div class="grid sm:grid-cols-2 gap-6 pt-2">
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-book text-gold-600"></i> Core Subjects & Tracks
+                                </h4>
+                                <ul class="space-y-2 text-sm text-slate-700">
+                                    ${data.subjects.map(s => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-600 mt-1 text-xs"></i><span>${s}</span></li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-star text-gold-600"></i> Division Highlights
+                                </h4>
+                                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                                    ${data.highlights.map(h => `<li class="flex items-start gap-2"><i class="fa-solid fa-circle-dot text-navy-700 mt-1 text-[10px]"></i><span>${h}</span></li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
+                            <button onclick="openAdmissionModal()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold transition">
+                                Apply to This Division
+                            </button>
+                            <a href="#fee-estimator" onclick="setCalculatorSection('${data.sectionKey}')" class="px-5 py-2.5 rounded-xl bg-gold-50 hover:bg-gold-100 text-gold-700 border border-gold-200 text-sm font-bold transition">
+                                Estimate Term Fees
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 2. Interactive Termly Fee Calculator (Nigerian Naira)
+        const baseFees = {
+            prenursery: 95000,
+            nursery: 110000,
+            primary: 135000,
+            jss: 165000,
+            sss: 185000
+        };
+
+        function formatNaira(amount) {
+            return '₦' + amount.toLocaleString('en-NG');
+        }
+
+        function setCalculatorSection(sec) {
+            const select = document.getElementById('calc-section');
+            if (select) {
+                select.value = sec;
+                calculateFees();
+            }
+        }
+
+        function calculateFees() {
+            const section = document.getElementById('calc-section').value;
+            const boardingSelect = document.getElementById('calc-boarding');
+            const busFee = parseInt(document.getElementById('calc-bus').value, 10) || 0;
+            const robotics = document.getElementById('addon-robotics').checked ? 15000 : 0;
+            const lunch = document.getElementById('addon-lunch').checked ? 25000 : 0;
+
+            const tuition = baseFees[section] || 135000;
+            let boardingFee = 0;
+            const warningBox = document.getElementById('boarding-warning');
+
+            if (boardingSelect.value === 'boarding') {
+                if (section === 'jss' || section === 'sss') {
+                    boardingFee = 140000;
+                    warningBox.classList.add('hidden');
+                } else {
+                    boardingFee = 0;
+                    warningBox.classList.remove('hidden');
+                }
+            } else {
+                warningBox.classList.add('hidden');
+            }
+
+            const addonsTotal = robotics + lunch;
+            const grandTotal = tuition + boardingFee + busFee + addonsTotal;
+
+            document.getElementById('breakdown-tuition').textContent = formatNaira(tuition);
+            document.getElementById('breakdown-boarding').textContent = formatNaira(boardingFee);
+            document.getElementById('breakdown-bus').textContent = formatNaira(busFee);
+            document.getElementById('breakdown-addons').textContent = formatNaira(addonsTotal);
+            document.getElementById('breakdown-total').textContent = formatNaira(grandTotal);
+        }
+
+        // 3. Campus Facilities Filter
+        function filterCampus(category) {
+            document.querySelectorAll('.campus-filter').forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+            event.currentTarget.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            event.currentTarget.classList.add('bg-navy-900', 'text-white');
+
+            document.querySelectorAll('.campus-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 4. Calendar Events Filter
+        function filterEvents(type) {
+            document.querySelectorAll('.event-filter').forEach(btn => {
+                btn.classList.remove('bg-navy-900', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+            event.currentTarget.classList.remove('bg-slate-100', 'text-slate-700');
+            event.currentTarget.classList.add('bg-navy-900', 'text-white');
+
+            document.querySelectorAll('.event-card').forEach(card => {
+                if (type === 'all' || card.dataset.event === type) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 5. Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // 6. Online Admission Modal Logic
+        function openAdmissionModal() {
+            document.getElementById('admission-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openAdmissionModalWithSection() {
+            const calcVal = document.getElementById('calc-section').value;
+            const appClass = document.getElementById('app-class');
+            const map = {
+                prenursery: 'Pre-Nursery / Creche',
+                nursery: 'Nursery 1',
+                primary: 'Primary (Basic 1 - 6)',
+                jss: 'Junior Secondary (JSS 1 - 3)',
+                sss: 'Senior Secondary (SSS 1 - 3)'
+            };
+            if (map[calcVal]) appClass.value = map[calcVal];
+            openAdmissionModal();
+        }
+
+        function closeAdmissionModal() {
+            document.getElementById('admission-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function handleAdmissionSubmit(e) {
+            e.preventDefault();
+            const studentName = document.getElementById('app-student-name').value;
+            const studentClass = document.getElementById('app-class').value;
+            const parentName = document.getElementById('app-parent-name').value;
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('rec-ref').textContent = `SSK-2026-${randomNum}`;
+            document.getElementById('rec-name').textContent = studentName;
+            document.getElementById('rec-class').textContent = studentClass;
+            document.getElementById('rec-parent').textContent = parentName;
+
+            document.getElementById('admission-form').classList.add('hidden');
+            document.getElementById('admission-receipt').classList.remove('hidden');
+        }
+
+        function resetAdmissionModal() {
+            document.getElementById('admission-form').reset();
+            document.getElementById('admission-receipt').classList.add('hidden');
+            document.getElementById('admission-form').classList.remove('hidden');
+        }
+
+        // 7. Parent / Student E-Portal Preview Modal Logic
+        function openPortalModal() {
+            document.getElementById('portal-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePortalModal() {
+            document.getElementById('portal-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function loginDemoPortal() {
+            document.getElementById('portal-login-view').classList.add('hidden');
+            document.getElementById('portal-dashboard-view').classList.remove('hidden');
+        }
+
+        function logoutDemoPortal() {
+            document.getElementById('portal-dashboard-view').classList.add('hidden');
+            document.getElementById('portal-login-view').classList.remove('hidden');
+        }
+
+        // 8. Contact Form Handler
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            const successBox = document.getElementById('contact-success');
+            successBox.classList.remove('hidden');
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 7000);
+        }
+
+        // 9. Interactive FAQ Accordion Toggle
+        function toggleFaq(index) {
+            const body = document.getElementById(`faq-body-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            if (!body) return;
+            body.classList.toggle('hidden');
+            if (icon) {
+                icon.classList.toggle('rotate-180');
+            }
+        }
+
+        // Initialize Default States on Page Load
+        window.addEventListener('DOMContentLoaded', () => {
+            selectAcademicTab('early');
+            calculateFees();
+        });
+    </script>
+</body>
+</html>
