@@ -132,92 +132,48 @@
         </div>
     </header>
 
-    <!-- 2. HERO SHOWCASE SECTION -->
-    <section id="home" class="relative isolate text-white overflow-hidden"
-             style="background-image: url('images/students-group-banner.jpg'); background-size: cover; background-position: center 42%; background-repeat: no-repeat;">
-        <!-- Full-bleed overlay: the group photograph is the only hero backdrop -->
-        <div class="absolute inset-0 z-0 bg-black/55 pointer-events-none" aria-hidden="true"></div>
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-            <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <!-- Hero Copy sits directly over the continuous group photograph -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-gold-300 text-xs sm:text-sm font-semibold">
-                        <i class="fa-solid fa-award"></i>
-                        <span>Citadel of Future Leaders</span>
-                    </div>
+    <!-- 2. SCHOOL GROUP PHOTOGRAPH — IMAGE ONLY, NO TEXT OR OVERLAY -->
+    <section id="home" class="w-full bg-white">
+        <img src="images/students-group-banner.jpg"
+             alt="Students of Elitomat Academy"
+             class="block w-full h-[280px] sm:h-[380px] lg:h-[500px] object-cover"
+             style="object-position:center 42%;">
+    </section>
 
-                    <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-[1.05] text-white">
-                        Elitomat Academy, <span class="text-gold-400">Kaduna.</span>
-                    </h1>
-
-                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-                        Welcome to <strong class="text-white">Elitomat Academy</strong> — a safe, vibrant, and future-ready learning community spanning <span class="text-gold-300 font-medium">Pre-Nursery, Nursery, Primary, Junior Secondary (JSS), and Senior Secondary (SSS)</span>. We combine the Nigerian and British curricula with our own innovative learning programmes, strong moral values and practical STEM education.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
-                        <button onclick="openAdmissionModal()" class="px-7 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-base shadow-lg shadow-gold-500/20 transition flex items-center justify-center gap-2.5">
-                            <span>Start Admission Application</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                        <a href="#academics" class="px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-base transition flex items-center justify-center gap-2.5">
-                            <i class="fa-solid fa-book-open text-gold-400"></i>
-                            <span>Explore Academic Programs</span>
-                        </a>
-                    </div>
-
-                    <!-- Key Highlights / Stats Strip -->
-                    <div class="grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-white/15">
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-extrabold text-gold-400">100%</div>
-                            <div class="text-xs sm:text-sm text-slate-300 mt-1">WAEC & NECO Distinction Pass</div>
-                        </div>
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-extrabold text-gold-400">15:1</div>
-                            <div class="text-xs sm:text-sm text-slate-300 mt-1">Student–Teacher Ratio for Individual Attention</div>
-                        </div>
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-extrabold text-gold-400">18+ Yrs</div>
-                            <div class="text-xs sm:text-sm text-slate-300 mt-1">Experienced Educators with 18+ Years of Teaching Experience</div>
-                        </div>
-                    </div>
+    <!-- 3. WELCOME CONTENT — POSITIONED BELOW THE PHOTOGRAPH -->
+    <section class="bg-white text-navy-950 py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 text-gold-700 text-xs sm:text-sm font-semibold">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Citadel of Future Leaders</span>
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mt-5 text-navy-950">
+                    Elitomat Academy, <span class="text-gold-600">Kaduna.</span>
+                </h1>
+                <p class="text-base sm:text-lg text-slate-700 max-w-3xl mx-auto leading-relaxed mt-6">
+                    Welcome to <strong>Elitomat Academy</strong> — a safe, vibrant, and future-ready learning community spanning Pre-Nursery, Nursery, Primary, Junior Secondary (JSS), and Senior Secondary (SSS). We blend rigorous Nigerian &amp; British curricula with strong moral character and modern STEM innovation.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center pt-7">
+                    <button onclick="openAdmissionModal()" class="px-7 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold text-base shadow-lg shadow-gold-500/20 transition flex items-center justify-center gap-2.5">
+                        <span>Start Admission Application</span><i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <a href="#academics" class="px-7 py-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white border border-navy-800 font-semibold text-base transition flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-book-open text-gold-400"></i><span>Explore Academic Programs</span>
+                    </a>
                 </div>
-
-                <!-- Hero Right Showcase Card -->
-                <div class="lg:col-span-5">
-                    <div class="bg-white rounded-3xl p-3 sm:p-4 border border-slate-200 space-y-5">
-                        <div class="relative rounded-2xl overflow-hidden aspect-[4/3]">
-                            <img src="images/classroom-biology.jpg" 
-                                 onerror="this.src='https://placehold.co/800x600/163A69/FCD34D?text=STEM+%26+Classroom+Excellence'" 
-                                 alt="Students learning in Kaduna" class="w-full h-full object-cover" style="object-position:35% 50%">
-                            <div class="absolute bottom-3 left-3 right-3 bg-navy-950/90 backdrop-blur-sm p-3.5 rounded-xl border border-white/10 flex items-center justify-between">
-                                <div>
-                                    <p class="text-xs text-gold-400 font-semibold uppercase tracking-wider">Ungwan Sunday Campus, Kaduna</p>
-                                    <p class="text-sm font-bold text-white">A Secure, Calm and Supportive Learning Environment</p>
-                                </div>
-                                <span class="w-10 h-10 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center">
-                                    <i class="fa-solid fa-shield-halved"></i>
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Quick Jump Links -->
-                        <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
-                            <a href="#fee-estimator" class="p-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-slate-200 transition flex items-center gap-3">
-                                <i class="fa-solid fa-calculator text-gold-400 text-lg"></i>
-                                <div>
-                                    <div class="font-bold text-white">Fee Estimator</div>
-                                    <div class="text-slate-400 text-xs">Calculate Term Fees</div>
-                                </div>
-                            </a>
-                            <button onclick="openPortalModal()" class="p-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-slate-200 transition flex items-center gap-3 text-left">
-                                <i class="fa-solid fa-laptop-file text-gold-400 text-lg"></i>
-                                <div>
-                                    <div class="font-bold text-white">E-Portal Demo</div>
-                                    <div class="text-slate-400 text-xs">Check Sample Result</div>
-                                </div>
-                            </button>
-                        </div>
-                    </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 mt-10 pt-8 border-t border-slate-200">
+                    <div><div class="text-3xl sm:text-4xl font-extrabold text-gold-600">100%</div><div class="text-sm text-slate-600 mt-2">WAEC &amp; NECO Distinction Pass</div></div>
+                    <div><div class="text-3xl sm:text-4xl font-extrabold text-gold-600">15:1</div><div class="text-sm text-slate-600 mt-2">Student-Teacher Attention Ratio</div></div>
+                    <div><div class="text-3xl sm:text-4xl font-extrabold text-gold-600">18+ Yrs</div><div class="text-sm text-slate-600 mt-2">Academic Heritage in Kaduna</div></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm mt-10 max-w-xl mx-auto">
+                    <a href="#fee-estimator" class="p-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white transition flex items-center gap-3 text-left">
+                        <i class="fa-solid fa-calculator text-gold-400 text-lg"></i><span><strong class="block">Fee Estimator</strong><span class="text-slate-300 text-xs">Calculate Term Fees</span></span>
+                    </a>
+                    <button onclick="openPortalModal()" class="p-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white transition flex items-center gap-3 text-left">
+                        <i class="fa-solid fa-laptop-file text-gold-400 text-lg"></i><span><strong class="block">E-Portal Demo</strong><span class="text-slate-300 text-xs">Check Sample Result</span></span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -582,18 +538,6 @@
                 </div>
 
                 <!-- Card 5 -->
-                <div data-category="welfare" class="campus-card group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200 transition">
-                    <div class="relative h-52 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80" 
-                             onerror="this.src='https://placehold.co/800x500/0F294A/FCD34D?text=School+Sick+Bay'" 
-                             alt="School Clinic" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">Health & Welfare</span>
-                    </div>
-                    <div class="p-6">
-                        <h3 class="font-bold text-navy-900 text-lg mb-2">Well-Equipped School Clinic</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">Staffed full-time by qualified pediatric nurses with direct emergency partnership with top hospitals in Kaduna Metropolis.</p>
-                    </div>
-                </div>
 
             </div>
         </div>
