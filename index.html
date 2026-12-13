@@ -133,16 +133,17 @@
     </header>
 
     <!-- 2. HERO SHOWCASE SECTION -->
-    <section id="home" class="relative bg-white text-white overflow-hidden">
+    <section id="home" class="relative isolate bg-navy-950 text-white overflow-hidden">
+        <!-- One continuous school group photograph fills the entire hero backdrop -->
+        <img src="images/students-group-banner.jpg"
+             onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/64748b/FFFFFF?text=Elitomat+Academy';"
+             alt="" aria-hidden="true"
+             class="absolute inset-0 -z-20 w-full h-full object-cover" style="object-position:center 48%">
+        <div class="absolute inset-0 -z-10 bg-navy-950/60"></div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <!-- Hero Copy: school group photograph is confined to the text panel -->
-                <div class="lg:col-span-7 relative isolate overflow-hidden rounded-3xl px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12 space-y-6 shadow-xl">
-                    <img src="images/students-group-banner.jpg"
-                         onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/64748b/FFFFFF?text=Elitomat+Academy';"
-                         alt="" aria-hidden="true"
-                         class="absolute inset-0 -z-20 w-full h-full object-cover" style="object-position:50% 60%">
-                    <div class="absolute inset-0 -z-10 bg-black/45"></div>
+                <!-- Hero Copy sits directly over the continuous group photograph -->
+                <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-gold-300 text-xs sm:text-sm font-semibold">
                         <i class="fa-solid fa-award"></i>
                         <span>Kaduna's Premier Citadel of Holistic Learning</span>
