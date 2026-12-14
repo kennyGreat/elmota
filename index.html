@@ -267,7 +267,7 @@
 
             <!-- Interactive Division Selector Tabs -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8" role="tablist">
-                <button onclick="selectAcademicTab('early')" id="tab-early" class="academic-tab active-tab p-4 rounded-2xl text-left transition shadow-sm border-2 border-navy-900 bg-navy-900 text-white">
+                <button onclick="selectAcademicTab('early')" id="tab-early" class="academic-tab p-4 rounded-2xl text-left transition shadow-sm border-2 border-transparent bg-white hover:border-navy-200 text-navy-900">
                     <div class="flex items-center justify-between mb-1">
                         <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Ages 1.5 – 5</span>
                         <i class="fa-solid fa-shapes text-gold-400"></i>
@@ -294,7 +294,7 @@
                     <div class="text-xs text-slate-500 mt-0.5">JSS 1 – 3 (BECE Track)</div>
                 </button>
 
-                <button onclick="selectAcademicTab('sss')" id="tab-sss" class="academic-tab p-4 rounded-2xl text-left transition shadow-sm border-2 border-transparent bg-white hover:border-navy-200 text-navy-900">
+                <button onclick="selectAcademicTab('sss')" id="tab-sss" class="academic-tab active-tab p-4 rounded-2xl text-left transition shadow-sm border-2 border-navy-900 bg-navy-900 text-white">
                     <div class="flex items-center justify-between mb-1">
                         <span class="text-xs font-bold uppercase tracking-wider text-gold-600">Ages 14 – 17</span>
                         <i class="fa-solid fa-graduation-cap text-navy-700"></i>
@@ -1509,7 +1509,7 @@
 
         // Initialize Default States on Page Load
         window.addEventListener('DOMContentLoaded', () => {
-            selectAcademicTab('early');
+            selectAcademicTab('sss');
             calculateFees();
         });
     </script>
